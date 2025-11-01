@@ -1,0 +1,31 @@
+meta {
+  name: MGMT - POST New Bottle
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{MANAGEMENT_SERVICE_BASE_URL}}/management/beverages/bottles
+{{MANAGEMENT_SERVICE_BASE_URL}}/management/beverages/crates
+  "volume": 0.5,
+  "isAlcoholic": true,
+  "volumePercent": 4.8,
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Bruno Bottle Test",
+    "volume": 0.5,
+    "isAlcoholic": true,
+    "volumePercent": 5.0,
+    "price": 1.99,
+    "supplier": "Test Supplier",
+    "inStock": 50
+  }
+}
+
+settings {
+  encodeUrl: true
+}

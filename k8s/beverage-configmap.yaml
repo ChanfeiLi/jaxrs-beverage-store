@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: beverage-service-config # Name of the ConfigMap
+  labels:
+    app: beverage-service # Label for identification
+data:
+  SERVER_URI: http://0.0.0.0:8080/ # Internal binding address for the service
+  DB_HANDLER_URI: http://db-service:9999/v1 # Refers to the Kubernetes Service for DB-Handler

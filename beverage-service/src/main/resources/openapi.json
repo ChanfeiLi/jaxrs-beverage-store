@@ -1,0 +1,104 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "Beverage Service API",
+    "description" : "Public API for fetching and filtering beverages.",
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "http://192.168.39.231:8080/v1"
+  } ],
+  "paths" : {
+    "/v1/customer/beverages/{id}" : {
+      "get" : {
+        "operationId" : "getBeverageById",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "default response",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/v1/customer/beverages" : {
+      "get" : {
+        "operationId" : "getBeverages",
+        "parameters" : [ {
+          "name" : "minPrice",
+          "in" : "query",
+          "schema" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        }, {
+          "name" : "maxPrice",
+          "in" : "query",
+          "schema" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        }, {
+          "name" : "type",
+          "in" : "query",
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "BOTTLE", "CRATE" ]
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "default response",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/v1/swagger-ui" : {
+      "get" : {
+        "operationId" : "redirectToSwaggerUIIndex",
+        "responses" : {
+          "default" : {
+            "description" : "default response",
+            "content" : {
+              "*/*" : { }
+            }
+          }
+        }
+      }
+    },
+    "/v1/swagger-ui/{file}" : {
+      "get" : {
+        "operationId" : "showSwaggerUI",
+        "parameters" : [ {
+          "name" : "file",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "default response",
+            "content" : {
+              "*/*" : { }
+            }
+          }
+        }
+      }
+    }
+  }
+}

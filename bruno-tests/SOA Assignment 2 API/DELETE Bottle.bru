@@ -1,0 +1,15 @@
+meta {
+  name: DELETE Bottle
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{MANAGEMENT_SERVICE_BASE_URL}}/management/beverages/bottles/17
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

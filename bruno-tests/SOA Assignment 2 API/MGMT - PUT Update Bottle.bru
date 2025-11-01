@@ -1,0 +1,28 @@
+meta {
+  name: MGMT - PUT Update Bottle
+  type: http
+  seq: 8
+}
+
+put {
+  url: {MANAGEMENT_SERVICE_BASE_URL}}/management/beverages/bottles/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id": 145,
+    "name": "Updated Test Bottle",
+    "volume": 0.5,
+    "isAlcoholic": true,
+    "volumePercent": 5.0,
+    "price": 2.50,
+    "supplier": "Updated Supplier",
+    "inStock": 60
+  }
+}
+
+settings {
+  encodeUrl: true
+}

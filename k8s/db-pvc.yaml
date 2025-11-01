@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: db-pvc # Name of the PersistentVolumeClaim
+  labels:
+    app: db-handler
+spec:
+  accessModes:
+    - ReadWriteOnce # Must match accessModes of the PV
+  resources:
+    requests:
+      storage: 500Mi # Request 500 Megabytes of storage. Must be less than or equal to PV capacity.
+  selector: # Binds to a specific PV via label selector
+    matchLabels:
+      app: db-handler # Matches the label defined in db-pv.yaml

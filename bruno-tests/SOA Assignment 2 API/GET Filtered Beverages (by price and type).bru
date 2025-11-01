@@ -1,0 +1,21 @@
+meta {
+  name: GET Filtered Beverages (by price and type)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BEVERAGE_SERVICE_BASE_URL}}/customer/beverages?minPrice=1.0&maxPrice=5.0&type=BOTTLE
+  body: none
+  auth: inherit
+}
+
+params:query {
+  minPrice: 1.0
+  maxPrice: 5.0
+  type: BOTTLE
+}
+
+settings {
+  encodeUrl: true
+}

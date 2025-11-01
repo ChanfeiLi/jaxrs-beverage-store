@@ -1,0 +1,161 @@
+[ {
+  "id" : 1,
+  "name" : "Pils",
+  "volume" : 0.5,
+  "volumePercent" : 4.8,
+  "price" : 0.79,
+  "supplier" : "Keesmann",
+  "inStock" : 34,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : true
+}, {
+  "id" : 2,
+  "name" : "Helles",
+  "volume" : 0.5,
+  "volumePercent" : 4.9,
+  "price" : 0.89,
+  "supplier" : "Mahr",
+  "inStock" : 17,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : true
+}, {
+  "id" : 3,
+  "name" : "Boxbeutel",
+  "volume" : 0.75,
+  "volumePercent" : 12.5,
+  "price" : 5.79,
+  "supplier" : "Divino",
+  "inStock" : 11,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : true
+}, {
+  "id" : 4,
+  "name" : "Tequila",
+  "volume" : 0.7,
+  "volumePercent" : 40.0,
+  "price" : 13.79,
+  "supplier" : "Tequila Inc.",
+  "inStock" : 5,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : true
+}, {
+  "id" : 5,
+  "name" : "Gin",
+  "volume" : 0.5,
+  "volumePercent" : 42.0,
+  "price" : 11.79,
+  "supplier" : "Hopfengarten",
+  "inStock" : 3,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : true
+}, {
+  "id" : 6,
+  "name" : "Export Edel",
+  "volume" : 0.5,
+  "volumePercent" : 4.8,
+  "price" : 0.59,
+  "supplier" : "Oettinger",
+  "inStock" : 66,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : true
+}, {
+  "id" : 7,
+  "name" : "Premium Tafelwasser",
+  "volume" : 0.7,
+  "volumePercent" : 0.0,
+  "price" : 4.29,
+  "supplier" : "Franken Brunnen",
+  "inStock" : 12,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 8,
+  "name" : "Wasser",
+  "volume" : 0.5,
+  "volumePercent" : 0.0,
+  "price" : 0.29,
+  "supplier" : "Franken Brunnen",
+  "inStock" : 57,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 9,
+  "name" : "Spezi",
+  "volume" : 0.7,
+  "volumePercent" : 0.0,
+  "price" : 0.69,
+  "supplier" : "Franken Brunnen",
+  "inStock" : 42,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 10,
+  "name" : "Grape Mix",
+  "volume" : 0.5,
+  "volumePercent" : 0.0,
+  "price" : 0.59,
+  "supplier" : "Franken Brunnen",
+  "inStock" : 12,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 11,
+  "name" : "Still",
+  "volume" : 1.0,
+  "volumePercent" : 0.0,
+  "price" : 0.66,
+  "supplier" : "Franken Brunnen",
+  "inStock" : 34,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 12,
+  "name" : "Cola",
+  "volume" : 1.5,
+  "volumePercent" : 0.0,
+  "price" : 1.79,
+  "supplier" : "CCC",
+  "inStock" : 69,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 13,
+  "name" : "Cola Zero",
+  "volume" : 2.0,
+  "volumePercent" : 0.0,
+  "price" : 2.19,
+  "supplier" : "CCC",
+  "inStock" : 12,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 14,
+  "name" : "Apple",
+  "volume" : 0.5,
+  "volumePercent" : 0.0,
+  "price" : 1.99,
+  "supplier" : "Juice Factory",
+  "inStock" : 25,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 15,
+  "name" : "Orange",
+  "volume" : 0.5,
+  "volumePercent" : 0.0,
+  "price" : 1.99,
+  "supplier" : "Juice Factory",
+  "inStock" : 55,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+}, {
+  "id" : 16,
+  "name" : "Lime",
+  "volume" : 0.5,
+  "volumePercent" : 0.0,
+  "price" : 2.99,
+  "supplier" : "Juice Factory",
+  "inStock" : 8,
+  "beverageType" : "BOTTLE",
+  "alcoholic" : false
+} ]

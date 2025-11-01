@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: beverage-service # Name of the Kubernetes Service
+  labels:
+    app: beverage-service
+spec:
+  selector:
+    app: beverage-service # Selects pods with this label
+  ports:
+    - protocol: TCP
+      port: 8080 # Service port (internal to the cluster)
+      targetPort: 8080 # Port on the container
+      nodePort: 30080 # External port on the Minikube node (must be 30000-32767)
+  type: NodePort # Exposes the service on a port on each node's IP

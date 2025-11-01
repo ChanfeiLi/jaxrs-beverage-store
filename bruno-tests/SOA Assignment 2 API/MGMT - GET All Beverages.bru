@@ -1,0 +1,15 @@
+meta {
+  name: MGMT - GET All Beverages
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{MANAGEMENT_SERVICE_BASE_URL}}/management/beverages
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

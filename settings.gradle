@@ -1,0 +1,6 @@
+// file: soa-assignment2-project/settings.gradle
+rootProject.name = 'soa-assignment2'
+
+include 'db-handler'
+include 'beverage-service'
+include 'management-service'

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-deployment
+  labels:
+    app: db-handler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db-handler
+  template:
+    metadata:
+      labels:
+        app: db-handler
+    spec:
+      containers:
+        - name: db-handler
+          image: soa_project_2-db 
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9999
+          env:
+            - name: SERVER_URI
+              value: http://0.0.0.0:9999/ # Note: This can remain, as DB-Handler is internal
+          # Add startupProbe to wait for the application to be ready
+          startupProbe: # ADDED STARTUP PROBE
+            httpGet:
+              path: /v1/db/bottles # Endpoint to check
+              port: 9999
+            initialDelaySeconds: 10 # Initial delay before starting checks
+            periodSeconds: 5 # How often to check
+            failureThreshold: 30 # Number of retries before giving up (5s * 30 = 150s)
+          readinessProbe: # Ensures traffic is routed only when ready
+            httpGet:
+              path: /v1/db/bottles
+              port: 9999
+            initialDelaySeconds: 5 # Start readiness checks after startup probe passes
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+      volumes:
+        - name: db-storage
+          persistentVolumeClaim:
+            claimName: db-pvc

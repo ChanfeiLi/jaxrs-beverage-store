@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: management-deployment
+  labels:
+    app: management-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: management-service
+  template:
+    metadata:
+      labels:
+        app: management-service
+    spec:
+      containers:
+        - name: management-service-container
+          image: soa_project_2-management-service # Corrected image name
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9090
+          env:
+            - name: SERVER_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: management-service-config
+                  key: SERVER_URI
+            - name: DB_HANDLER_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: management-service-config
+                  key: DB_HANDLER_URI
+          dnsPolicy: ClusterFirst # ADDED DNS POLICY
+          dnsConfig: # ADDED DNS CONFIG
+            options:
+              - name: ndots
+                value: "1"
+          # Add startupProbe to wait for application to be ready
+          startupProbe: # ADDED STARTUP PROBE
+            httpGet:
+              path: /v1/management/beverages # Endpoint to check
+              port: 9090
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe: # Ensures traffic is routed only when ready
+            httpGet:
+              path: /v1/management/beverages
+              port: 9090
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3

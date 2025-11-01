@@ -1,0 +1,49 @@
+version: '3.8' 
+
+# Define the services
+services:
+  db: # DB-Handler Service
+    build: ./db-handler # Build image from Dockerfile in db-handler directory
+    container_name: db-handler
+    ports:
+      - "9999:9999" 
+    volumes:
+      - db_data:/app/data 
+    networks:
+      - soa-network 
+
+  beverage-service: # Beverage Service
+    build: ./beverage-service 
+    ports:
+      - "8080:8080" 
+    environment:
+      # Pass environment variables to the container. These override config.properties.
+      - serverUri=http://0.0.0.0:8080
+      - dbHandlerUri=http://db:9999/v1 
+    networks:
+      - soa-network 
+    depends_on:
+      - db 
+
+  management-service: 
+    build: ./management-service 
+    container_name: management-service
+    ports:
+      - "9090:9090" 
+    environment:
+      # Pass environment variables to the container.
+      - serverUri=http://0.0.0.0:9090/
+      - dbHandlerUri=http://db:9999/v1 
+    networks:
+      - soa-network 
+    depends_on:
+      - db 
+
+# Define volumes for persistent data
+volumes:
+  db_data:
+
+# Define custom networks for inter-service communication
+networks:
+  soa-network:
+    driver: bridge 

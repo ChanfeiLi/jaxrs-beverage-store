@@ -1,0 +1,15 @@
+meta {
+  name: GET All Beverages
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{BEVERAGE_SERVICE_BASE_URL}}/customer/beverages
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

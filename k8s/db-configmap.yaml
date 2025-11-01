@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: db-handler-config # Name of the ConfigMap
+  labels:
+    app: db-handler
+data:
+  DB_HANDLER_URI: http://db-service:9999/v1 
+  SERVER_URI: http://0.0.0.0:9999/v1

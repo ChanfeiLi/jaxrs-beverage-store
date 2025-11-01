@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beverage-deployment
+  labels:
+    app: beverage-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: beverage-service
+  template:
+    metadata:
+      labels:
+        app: beverage-service
+    spec:
+      containers:
+        - name: beverage-service-container
+          image: soa_project_2-beverage-service # Corrected image name
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SERVER_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: beverage-service-config
+                  key: SERVER_URI
+            - name: DB_HANDLER_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: beverage-service-config
+                  key: DB_HANDLER_URI
+          dnsPolicy: ClusterFirst # ADDED DNS POLICY
+          dnsConfig: # ADDED DNS CONFIG
+            options:
+              - name: ndots
+                value: "1"
+          # Add startupProbe to wait for application to be ready
+          startupProbe: # ADDED STARTUP PROBE
+            httpGet:
+              path: /v1/customer/beverages # Endpoint to check
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe: # Ensures traffic is routed only when ready
+            httpGet:
+              path: /v1/customer/beverages
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3

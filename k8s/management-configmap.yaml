@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: management-service-config # Name of the ConfigMap
+  labels:
+    app: management-service # Label for identification
+data:
+  # These values will be injected as environment variables into the Management Service pod
+  SERVER_URI: http://0.0.0.0:9090/ # Internal binding address for the service
+  DB_HANDLER_URI: http://db-service:9999/v1 # Refers to the Kubernetes Service for DB-Handler

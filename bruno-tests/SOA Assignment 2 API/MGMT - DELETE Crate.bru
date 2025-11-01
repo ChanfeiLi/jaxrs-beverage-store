@@ -1,0 +1,15 @@
+meta {
+  name: MGMT - DELETE Crate
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{MANAGEMENT_SERVICE_BASE_URL}}/management/beverages/crates/10
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: db-pv # Name of the PersistentVolume
+  labels:
+    app: db-handler # Label for easier identification
+spec:
+  capacity:
+    storage: 1Gi # Size of the volume (1 Gigabyte)
+  accessModes:
+    - ReadWriteOnce # Volume can be mounted as read-write by a single node
+  persistentVolumeReclaimPolicy: Retain # Retain the volume after the PVC is deleted
+  hostPath:
+    path: "/mnt/data/db-handler-data" # Example path inside the Minikube VM
+    type: DirectoryOrCreate # Ensures the directory exists or is created

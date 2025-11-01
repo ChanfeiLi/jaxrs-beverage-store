@@ -1,0 +1,33 @@
+meta {
+  name: MGMT - POST New Crate
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{MANAGEMENT_SERVICE_BASE_URL}}/management/beverages/crates
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "bottle": {
+      "id": 145,
+      "name": "Pils",
+      "volume": 0.5,
+      "isAlcoholic": true,
+      "volumePercent": 4.8,
+      "supplier": "Keesmann",
+      "price": 0.79,
+      "inStock": 34
+    },
+    "noOfBottles": 6,
+    "price": 5.99,
+    "inStock": 10
+  }
+}
+
+settings {
+  encodeUrl: true
+}

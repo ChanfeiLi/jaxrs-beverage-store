@@ -1,0 +1,60 @@
+import org.gradle.api.file.DuplicatesStrategy // Added import for DuplicatesStrategy
+import org.gradle.api.JavaVersion 
+
+plugins {
+    id 'java'
+    id 'application'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21 // Using Java 21, matching Dockerfiles
+    targetCompatibility = JavaVersion.VERSION_21 // Using Java 21, matching Dockerfiles
+}
+
+dependencies {
+    implementation 'jakarta.ws.rs:jakarta.ws.rs-api:3.1.0'
+
+    // Updated all Jersey dependencies to 3.1.10 for consistency
+    implementation 'org.glassfish.jersey.containers:jersey-container-jdk-http:3.1.10'
+    implementation 'org.glassfish.jersey.inject:jersey-hk2:3.1.10'
+    implementation 'org.glassfish.jersey.media:jersey-media-json-jackson:3.1.10' // Primary fix for JacksonFeature
+    implementation 'org.glassfish.jersey.media:jersey-media-jaxb:3.1.10' // Also consistent version
+
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2' // Jackson core
+
+
+    implementation 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+
+    // JAXB dependencies for Jakarta EE
+    implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.2'
+    implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.5'
+
+    // Swagger/OpenAPI dependencies
+    implementation ('io.swagger.core.v3:swagger-jaxrs2-jakarta:2.2.8') {
+        exclude group: 'javax.ws.rs', module: 'javax.ws.rs-api'
+    }
+    implementation 'io.swagger.core.v3:swagger-integration:2.2.8'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+}
+
+application {
+    mainClass = 'de.uniba.dsg.jaxrs.DbServer'
+}
+
+tasks.register('fatJar', Jar) {
+    archiveBaseName = "${project.name}-all"
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
+    from {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    with jar
+}
+
+test {
+    useJUnitPlatform()
+}

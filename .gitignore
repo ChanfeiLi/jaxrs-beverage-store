@@ -1,0 +1,43 @@
+# Compiled class files
+*.class
+
+# Generated files
+*.jar
+*.war
+*.ear
+*.zip
+*.tar
+*.gz
+*.log
+*.json.tmp
+*.yaml.tmp
+
+# Gradle files
+.gradle/
+/build/
+.gradle-enterprise/
+!gradle-wrapper.jar 
+!gradle-wrapper.properties 
+
+# IDE-specific files
+.idea/             # IntelliJ IDEA
+.vscode/           # Visual Studio Code
+*.iml              # IntelliJ IDEA module files
+*.ipr              # IntelliJ IDEA project files
+*.iws              # IntelliJ IDEA workspace files
+.project           # Eclipse
+.classpath         # Eclipse
+.settings/         # Eclipse
+.metadata/         # Eclipse
+*.sublime-project  # Sublime Text
+*.sublime-workspace# Sublime Text
+*.komodoproject    # Komodo IDE
+
+# OS-specific files
+.DS_Store          # macOS
+Thumbs.db          # Windows
+ehthumbs.db        # Windows
+Desktop.ini        # Windows
+
+
+

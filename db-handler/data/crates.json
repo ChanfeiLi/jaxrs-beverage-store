@@ -1,0 +1,163 @@
+[ {
+  "id" : 1,
+  "bottle" : {
+    "id" : 1,
+    "name" : "Pils",
+    "volume" : 0.5,
+    "volumePercent" : 4.8,
+    "price" : 0.79,
+    "supplier" : "Keesmann",
+    "inStock" : 34,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : true
+  },
+  "noOfBottles" : 20,
+  "price" : 14.99,
+  "inStock" : 3,
+  "beverageType" : "CRATE",
+  "name" : "Pils Crate (20x)"
+}, {
+  "id" : 2,
+  "bottle" : {
+    "id" : 2,
+    "name" : "Helles",
+    "volume" : 0.5,
+    "volumePercent" : 4.9,
+    "price" : 0.89,
+    "supplier" : "Mahr",
+    "inStock" : 17,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : true
+  },
+  "noOfBottles" : 20,
+  "price" : 15.99,
+  "inStock" : 5,
+  "beverageType" : "CRATE",
+  "name" : "Helles Crate (20x)"
+}, {
+  "id" : 3,
+  "bottle" : {
+    "id" : 3,
+    "name" : "Boxbeutel",
+    "volume" : 0.75,
+    "volumePercent" : 12.5,
+    "price" : 5.79,
+    "supplier" : "Divino",
+    "inStock" : 11,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : true
+  },
+  "noOfBottles" : 6,
+  "price" : 30.0,
+  "inStock" : 7,
+  "beverageType" : "CRATE",
+  "name" : "Boxbeutel Crate (6x)"
+}, {
+  "id" : 4,
+  "bottle" : {
+    "id" : 8,
+    "name" : "Wasser",
+    "volume" : 0.5,
+    "volumePercent" : 0.0,
+    "price" : 0.29,
+    "supplier" : "Franken Brunnen",
+    "inStock" : 57,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : false
+  },
+  "noOfBottles" : 12,
+  "price" : 1.99,
+  "inStock" : 11,
+  "beverageType" : "CRATE",
+  "name" : "Wasser Crate (12x)"
+}, {
+  "id" : 5,
+  "bottle" : {
+    "id" : 9,
+    "name" : "Spezi",
+    "volume" : 0.7,
+    "volumePercent" : 0.0,
+    "price" : 0.69,
+    "supplier" : "Franken Brunnen",
+    "inStock" : 42,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : false
+  },
+  "noOfBottles" : 20,
+  "price" : 11.99,
+  "inStock" : 13,
+  "beverageType" : "CRATE",
+  "name" : "Spezi Crate (20x)"
+}, {
+  "id" : 6,
+  "bottle" : {
+    "id" : 12,
+    "name" : "Cola",
+    "volume" : 1.5,
+    "volumePercent" : 0.0,
+    "price" : 1.79,
+    "supplier" : "CCC",
+    "inStock" : 69,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : false
+  },
+  "noOfBottles" : 6,
+  "price" : 10.99,
+  "inStock" : 4,
+  "beverageType" : "CRATE",
+  "name" : "Cola Crate (6x)"
+}, {
+  "id" : 7,
+  "bottle" : {
+    "id" : 13,
+    "name" : "Cola Zero",
+    "volume" : 2.0,
+    "volumePercent" : 0.0,
+    "price" : 2.19,
+    "supplier" : "CCC",
+    "inStock" : 12,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : false
+  },
+  "noOfBottles" : 6,
+  "price" : 11.99,
+  "inStock" : 5,
+  "beverageType" : "CRATE",
+  "name" : "Cola Zero Crate (6x)"
+}, {
+  "id" : 8,
+  "bottle" : {
+    "id" : 14,
+    "name" : "Apple",
+    "volume" : 0.5,
+    "volumePercent" : 0.0,
+    "price" : 1.99,
+    "supplier" : "Juice Factory",
+    "inStock" : 25,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : false
+  },
+  "noOfBottles" : 20,
+  "price" : 35.0,
+  "inStock" : 7,
+  "beverageType" : "CRATE",
+  "name" : "Apple Crate (20x)"
+}, {
+  "id" : 9,
+  "bottle" : {
+    "id" : 15,
+    "name" : "Orange",
+    "volume" : 0.5,
+    "volumePercent" : 0.0,
+    "price" : 1.99,
+    "supplier" : "Juice Factory",
+    "inStock" : 55,
+    "beverageType" : "BOTTLE",
+    "alcoholic" : false
+  },
+  "noOfBottles" : 12,
+  "price" : 20.0,
+  "inStock" : 9,
+  "beverageType" : "CRATE",
+  "name" : "Orange Crate (12x)"
+} ]
